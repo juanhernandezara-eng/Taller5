@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Juan Pablo Hernandez Araque">
+    <title>Ejemplo tablas # 1</title>
+    <script src="js/utilidades.js"></script>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            font-size: 13px;
+            padding: 20px;
+            background-color: #fff;
+            color: #000;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 16px;
+            font-weight: bold;
+        }
+
+        table th {
+            background-color: #f0f0f0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        table td {
+            vertical-align: middle;
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <script>
+
+        function crearElemento(tipo) {
+            var nodo = document.createElement(tipo);
+            return nodo;
+        }
+
+        function crearElementoTexto(tipo, texto) {
+            var nodo = document.createElement(tipo);
+            var textoNodo = document.createTextNode(texto);
+            nodo.appendChild(textoNodo);
+            return nodo;
+        }
+
+        function addElement(nodo) {
+            document.body.appendChild(nodo);
+        }
+
+        function addElementToContainer(elemento, contenedor) {
+            contenedor.appendChild(elemento);
+        }
+
+
+        var titulo = crearElementoTexto(
+            "h1",
+            "Horario del Evento (3 Dias)"
+        );
+
+        addElement(titulo);
+
+
+        var tabla = crearElemento("table");
+
+        tabla.setAttribute("border", "1");
+        tabla.setAttribute("cellpadding", "10");
+        tabla.setAttribute("cellspacing", "0");
+        tabla.setAttribute("width", "100%");
+
+
+        var filaEncabezado = crearElemento("tr");
+
+        var celdaDia = crearElementoTexto("th", "Dia");
+        addElementToContainer(celdaDia, filaEncabezado);
+
+        var encabezado1 = crearElementoTexto("th", "8:00 - 9:00");
+        addElementToContainer(encabezado1, filaEncabezado);
+
+        var encabezado2 = crearElementoTexto("th", "9:00 - 10:00");
+        addElementToContainer(encabezado2, filaEncabezado);
+
+        var encabezado3 = crearElementoTexto("th", "10:00 - 11:00");
+        addElementToContainer(encabezado3, filaEncabezado);
+
+        var encabezado4 = crearElementoTexto("th", "11:00 - 12:00");
+        addElementToContainer(encabezado4, filaEncabezado);
+
+        var encabezado5 = crearElementoTexto("th", "12:00 - 13:00");
+        addElementToContainer(encabezado5, filaEncabezado);
+
+        var encabezado6 = crearElementoTexto("th", "13:00 - 14:00");
+        addElementToContainer(encabezado6, filaEncabezado);
+
+        var encabezado7 = crearElementoTexto("th", "14:00 - 15:00");
+        addElementToContainer(encabezado7, filaEncabezado);
+
+        addElementToContainer(filaEncabezado, tabla);
+
+
+        var filaLunes1 = crearElemento("tr");
+
+        var celdaLunes = crearElementoTexto("td", "Lunes");
+        celdaLunes.setAttribute("rowspan", "2");
+        addElementToContainer(celdaLunes, filaLunes1);
+
+        var celdaSesion = crearElementoTexto(
+            "td",
+            "Sesión de Apertura"
+        );
+
+        celdaSesion.setAttribute("colspan", "2");
+        addElementToContainer(celdaSesion, filaLunes1);
+
+        var celdaDescanso1 = crearElementoTexto("td", "Descanso");
+        addElementToContainer(celdaDescanso1, filaLunes1);
+
+        var celdaCharlaA = crearElementoTexto(
+            "td",
+            "Charla Técnica A"
+        );
+
+        celdaCharlaA.setAttribute("colspan", "2");
+        addElementToContainer(celdaCharlaA, filaLunes1);
+
+        var celdaAlmuerzo1 = crearElementoTexto(
+            "td",
+            "Almuerzo"
+        );
+
+        celdaAlmuerzo1.setAttribute("rowspan", "2");
+        addElementToContainer(celdaAlmuerzo1, filaLunes1);
+
+        var celdaTallerPractico = crearElementoTexto(
+            "td",
+            "Taller Práctico"
+        );
+
+        addElementToContainer(celdaTallerPractico, filaLunes1);
+
+        addElementToContainer(filaLunes1, tabla);
+
+
+
+        var filaLunes2 = crearElemento("tr");
+
+        var celdaPanelDiscusion1 = crearElementoTexto(
+            "td",
+            "Panel de Discusión"
+        );
+
+        celdaPanelDiscusion1.setAttribute("colspan", "2");
+        addElementToContainer(celdaPanelDiscusion1, filaLunes2);
+
+        var celdaNetworking1 = crearElementoTexto(
+            "td",
+            "Networking"
+        );
+
+        addElementToContainer(celdaNetworking1, filaLunes2);
+
+        var celdaCharlaB = crearElementoTexto(
+            "td",
+            "Charla Técnica B"
+        );
+
+        celdaCharlaB.setAttribute("colspan", "2");
+        addElementToContainer(celdaCharlaB, filaLunes2);
+
+        addElementToContainer(filaLunes2, tabla);
+
+
+        var filaMartes1 = crearElemento("tr");
+
+        var celdaMartes = crearElementoTexto("td", "Martes");
+        celdaMartes.setAttribute("rowspan", "3");
+        addElementToContainer(celdaMartes, filaMartes1);
+
+        var celdaRegistro = crearElementoTexto("td", "Registro");
+        addElementToContainer(celdaRegistro, filaMartes1);
+
+        var celdaKeynote = crearElementoTexto("td", "Keynote");
+        addElementToContainer(celdaKeynote, filaMartes1);
+
+        var celdaVacia1 = crearElemento("td");
+        addElementToContainer(celdaVacia1, filaMartes1);
+
+        var celdaDescanso2 = crearElementoTexto("td", "Descanso");
+        addElementToContainer(celdaDescanso2, filaMartes1);
+
+        var celdaCharlaC = crearElementoTexto(
+            "td",
+            "Charla Técnica C"
+        );
+
+        celdaCharlaC.setAttribute("colspan", "2");
+        addElementToContainer(celdaCharlaC, filaMartes1);
+
+        var celdaMesaRedonda = crearElementoTexto(
+            "td",
+            "Mesa Redonda"
+        );
+
+        addElementToContainer(celdaMesaRedonda, filaMartes1);
+
+        addElementToContainer(filaMartes1, tabla);
+
+
+
+        var filaMartes2 = crearElemento("tr");
+
+        var celdaTallerAvanzado = crearElementoTexto(
+            "td",
+            "Taller Avanzado"
+        );
+
+        celdaTallerAvanzado.setAttribute("colspan", "2");
+        addElementToContainer(celdaTallerAvanzado, filaMartes2);
+
+        var celdaNetworking2 = crearElementoTexto(
+            "td",
+            "Networking"
+        );
+
+        celdaNetworking2.setAttribute("rowspan", "2");
+        addElementToContainer(celdaNetworking2, filaMartes2);
+
+        var celdaCharlaD = crearElementoTexto(
+            "td",
+            "Charla Técnica D"
+        );
+
+        celdaCharlaD.setAttribute("colspan", "2");
+        addElementToContainer(celdaCharlaD, filaMartes2);
+
+        var celdaExhibicion = crearElementoTexto(
+            "td",
+            "Exhibición"
+        );
+
+        celdaExhibicion.setAttribute("rowspan", "2");
+        celdaExhibicion.setAttribute("colspan", "2");
+
+        addElementToContainer(celdaExhibicion, filaMartes2);
+
+        addElementToContainer(filaMartes2, tabla);
+
+
+
+        var filaMartes3 = crearElemento("tr");
+
+        var celdaCharlaE = crearElementoTexto(
+            "td",
+            "Charla Técnica E"
+        );
+
+        celdaCharlaE.setAttribute("colspan", "2");
+        addElementToContainer(celdaCharlaE, filaMartes3);
+
+        var celdaVacia4 = crearElemento("td");
+        celdaVacia4.setAttribute("colspan", "2");
+
+        addElementToContainer(celdaVacia4, filaMartes3);
+
+        addElementToContainer(filaMartes3, tabla);
+
+
+        var filaMiercoles1 = crearElemento("tr");
+
+        var celdaMiercoles = crearElementoTexto(
+            "td",
+            "Miércoles"
+        );
+
+        celdaMiercoles.setAttribute("rowspan", "3");
+
+        addElementToContainer(
+            celdaMiercoles,
+            filaMiercoles1
+        );
+
+        var celdaDesayuno = crearElementoTexto(
+            "td",
+            "Desayuno de Negocios"
+        );
+
+        celdaDesayuno.setAttribute("colspan", "2");
+        celdaDesayuno.setAttribute("rowspan", "3");
+
+        addElementToContainer(
+            celdaDesayuno,
+            filaMiercoles1
+        );
+
+        var celdaDescanso3 = crearElementoTexto(
+            "td",
+            "Descanso"
+        );
+
+        addElementToContainer(
+            celdaDescanso3,
+            filaMiercoles1
+        );
+
+        var celdaCharlaF = crearElementoTexto(
+            "td",
+            "Charla Técnica F"
+        );
+
+        celdaCharlaF.setAttribute("colspan", "2");
+
+        addElementToContainer(
+            celdaCharlaF,
+            filaMiercoles1
+        );
+
+        var celdaAlmuerzo2 = crearElementoTexto(
+            "td",
+            "Almuerzo"
+        );
+
+        celdaAlmuerzo2.setAttribute("rowspan", "3");
+
+        addElementToContainer(
+            celdaAlmuerzo2,
+            filaMiercoles1
+        );
+
+        var celdaConferenciaCierre = crearElementoTexto(
+            "td",
+            "Conferencia de Cierre"
+        );
+
+        addElementToContainer(
+            celdaConferenciaCierre,
+            filaMiercoles1
+        );
+
+        addElementToContainer(filaMiercoles1, tabla);
+
+
+
+        var filaMiercoles2 = crearElemento("tr");
+
+        var celdaPanelDiscusion2 = crearElementoTexto(
+            "td",
+            "Panel de Discusión"
+        );
+
+        addElementToContainer(
+            celdaPanelDiscusion2,
+            filaMiercoles2
+        );
+
+        var celdaTallerFinal = crearElementoTexto(
+            "td",
+            "Taller Final"
+        );
+
+        celdaTallerFinal.setAttribute("colspan", "2");
+
+        addElementToContainer(
+            celdaTallerFinal,
+            filaMiercoles2
+        );
+
+        var celdaNetworking3 = crearElementoTexto(
+            "td",
+            "Networking"
+        );
+
+        addElementToContainer(
+            celdaNetworking3,
+            filaMiercoles2
+        );
+
+        addElementToContainer(filaMiercoles2, tabla);
+
+
+
+        var filaMiercoles3 = crearElemento("tr");
+
+        var celdaEntregaPremios = crearElementoTexto(
+            "td",
+            "Entrega de Premios"
+        );
+
+        addElementToContainer(
+            celdaEntregaPremios,
+            filaMiercoles3
+        );
+
+        var celdaVacia9 = crearElemento("td");
+        celdaVacia9.setAttribute("colspan", "3");
+
+        addElementToContainer(celdaVacia9, filaMiercoles3);
+
+        addElementToContainer(filaMiercoles3, tabla);
+
+
+        addElement(tabla);
+
+    </script>
+
+    <a href="../index.html">Volver A Inicio</a>
+
+</body>
+
+</html>

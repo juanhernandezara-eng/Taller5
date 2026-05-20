@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Juan Pablo Hernandez Araque">
+    <title>Ejemplo tablas # 2</title>
+    <script src="js/utilidades.js"></script>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            font-size: 13px;
+            padding: 20px;
+            background-color: #fff;
+            color: #000;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 16px;
+            font-weight: bold;
+        }
+
+        table th {
+            background-color: #f0f0f0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        table td {
+            vertical-align: top;
+        }
+
+        ul, ol {
+            padding-left: 16px;
+            margin-top: 4px;
+        }
+
+        li {
+            margin-bottom: 3px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <script>
+
+        function crearElemento(tipo) {
+            var nodo = document.createElement(tipo);
+            return nodo;
+        }
+
+        function crearElementoTexto(tipo, texto) {
+            var nodo = document.createElement(tipo);
+            var textoNodo = document.createTextNode(texto);
+            nodo.appendChild(textoNodo);
+            return nodo;
+        }
+
+        function crearElementoImagen(url, alt) {
+            var nodo = crearElemento("img");
+            nodo.src = url;
+            nodo.alt = alt;
+            return nodo;
+        }
+
+        function addElement(nodo) {
+            document.body.appendChild(nodo);
+        }
+
+        function createElementLink(href, texto) {
+            var enlace = crearElementoTexto("a", texto);
+            enlace.href = href;
+            return enlace;
+        }
+
+        function addElementToContainer(elemento, contenedor) {
+            contenedor.appendChild(elemento);
+        }
+
+
+        var titulo = crearElementoTexto(
+            "h1",
+            "Productos y Especificaciones"
+        );
+
+        addElement(titulo);
+
+
+        var tabla = crearElemento("table");
+
+        tabla.setAttribute("border", "1");
+        tabla.setAttribute("cellpadding", "10");
+        tabla.setAttribute("cellspacing", "0");
+        tabla.setAttribute("width", "100%");
+
+
+        var filaTitulos = crearElemento("tr");
+
+        var encabezado1 = crearElementoTexto("th", "Producto");
+        addElementToContainer(encabezado1, filaTitulos);
+
+        var encabezado2 = crearElementoTexto("th", "Imagen");
+        addElementToContainer(encabezado2, filaTitulos);
+
+        var encabezado3 = crearElementoTexto("th", "Descripción");
+        addElementToContainer(encabezado3, filaTitulos);
+
+        var encabezado4 = crearElementoTexto("th", "Características");
+        addElementToContainer(encabezado4, filaTitulos);
+
+        var encabezado5 = crearElementoTexto("th", "Especificaciones");
+        addElementToContainer(encabezado5, filaTitulos);
+
+        addElementToContainer(filaTitulos, tabla);
+
+
+        var fila1 = crearElemento("tr");
+
+        var celdaNombre1 = crearElementoTexto(
+            "td",
+            "Smartphone X"
+        );
+
+        addElementToContainer(celdaNombre1, fila1);
+
+        var celdaImagen1 = crearElemento("td");
+
+        var imagen1 = crearElementoImagen(
+            "../recursos/imagenes/smartphone.jfif",
+            "Smartphone X"
+        );
+
+        imagen1.setAttribute("width", "100");
+        imagen1.setAttribute("height", "100");
+
+        addElementToContainer(imagen1, celdaImagen1);
+
+        addElementToContainer(celdaImagen1, fila1);
+
+        var celdaDescripcion1 = crearElemento("td");
+
+        var parrafo1 = crearElementoTexto(
+            "p",
+            "El Smartphone X es un dispositivo de alta gama que ofrece lo último en tecnología móvil."
+        );
+
+        addElementToContainer(parrafo1, celdaDescripcion1);
+
+        var lista1 = crearElemento("ul");
+
+        addElementToContainer(
+            crearElementoTexto(
+                "li",
+                "Procesador de última generación"
+            ),
+            lista1
+        );
+
+        addElementToContainer(
+            crearElementoTexto(
+                "li",
+                "Pantalla OLED de 6.5 pulgadas"
+            ),
+            lista1
+        );
+
+        addElementToContainer(
+            crearElementoTexto(
+                "li",
+                "Batería de larga duración"
+            ),
+            lista1
+        );
+
+        addElementToContainer(lista1, celdaDescripcion1);
+
+        addElementToContainer(celdaDescripcion1, fila1);
+
+        var celdaCaracteristicas1 = crearElemento("td");
+
+        var listaOrdenada1 = crearElemento("ol");
+
+        addElementToContainer(
+            crearElementoTexto("li", "Cámara de 108 MP"),
+            listaOrdenada1
+        );
+
+        addElementToContainer(
+            crearElementoTexto("li", "Reconocimiento facial"),
+            listaOrdenada1
+        );
+
+        addElementToContainer(
+            crearElementoTexto(
+                "li",
+                "Resistencia al agua y al polvo"
+            ),
+            listaOrdenada1
+        );
+
+        addElementToContainer(
+            listaOrdenada1,
+            celdaCaracteristicas1
+        );
+
+        addElementToContainer(
+            celdaCaracteristicas1,
+            fila1
+        );
+
+        var celdaEspecificaciones1 = crearElemento("td");
+
+        addElementToContainer(
+            crearElementoTexto("p", "RAM"),
+            celdaEspecificaciones1
+        );
+
+        addElementToContainer(
+            crearElementoTexto("p", "8 GB"),
+            celdaEspecificaciones1
+        );
+
+        addElementToContainer(
+            crearElementoTexto("p", "Almacenamiento"),
+            celdaEspecificaciones1
+        );
+
+        addElementToContainer(
+            crearElementoTexto("p", "256 GB"),
+            celdaEspecificaciones1
+        );
+
+        addElementToContainer(
+            crearElementoTexto("p", "SO"),
+            celdaEspecificaciones1
+        );
+
+        addElementToContainer(
+            crearElementoTexto("p", "Android 11"),
+            celdaEspecificaciones1
+        );
+
+        addElementToContainer(
+            celdaEspecificaciones1,
+            fila1
+        );
+
+        addElementToContainer(fila1, tabla);
+
+
+        var fila2 = crearElemento("tr");
+
+        var celdaNombre2 = crearElementoTexto(
+            "td",
+            "Laptop Pro"
+        );
+
+        addElementToContainer(celdaNombre2, fila2);
+
+        var celdaImagen2 = crearElemento("td");
+
+        var imagen2 = crearElementoImagen(
+            "../recursos/imagenes/laptop.jfif",
+            "Laptop Pro"
+        );
+
+        imagen2.setAttribute("width", "100");
+        imagen2.setAttribute("height", "100");
+
+        addElementToContainer(imagen2, celdaImagen2);
+
+        addElementToContainer(celdaImagen2, fila2);
+
+        var celdaDescripcion2 = crearElemento("td");
+
+        var parrafo2 = crearElementoTexto(
+            "p",
+            "La Laptop Pro es perfecta para profesionales que necesitan un equipo potente y portátil."
+        );
+
+        addElementToContainer(parrafo2, celdaDescripcion2);
+
+        var lista2 = crearElemento("ul");
+
+        addElementToContainer(
+            crearElementoTexto("li", "Procesador Intel Core i7"),
+            lista2
+        );
+
+        addElementToContainer(
+            crearElementoTexto("li", "16 GB de RAM"),
+            lista2
+        );
+
+        addElementToContainer(
+            crearElementoTexto("li", "SSD de 512 GB"),
+            lista2
+        );
+
+        addElementToContainer(lista2, celdaDescripcion2);
+
+        addElementToContainer(celdaDescripcion2, fila2);
+
+        var celdaCaracteristicas2 = crearElemento("td");
+
+        var listaOrdenada2 = crearElemento("ol");
+
+        addElementToContainer(
+            crearElementoTexto("li", "Pantalla 4K UHD"),
+            listaOrdenada2
+        );
+
+        addElementToContainer(
+            crearElementoTexto("li", "Teclado retroiluminado"),
+            listaOrdenada2
+        );
+
+        addElementToContainer(
+            crearElementoTexto("li", "Batería de 10 horas"),
+            listaOrdenada2
+        );
+
+        addElementToContainer(
+            listaOrdenada2,
+            celdaCaracteristicas2
+        );
+
+        addElementToContainer(
+            celdaCaracteristicas2,
+            fila2
+        );
+
+        var celdaEspecificaciones2 = crearElemento("td");
+
+        addElementToContainer(
+            crearElementoTexto("p", "SSD"),
+            celdaEspecificaciones2
+        );
+
+        addElementToContainer(
+            crearElementoTexto("p", "512 GB"),
+            celdaEspecificaciones2
+        );
+
+        addElementToContainer(
+            crearElementoTexto("p", "Peso"),
+            celdaEspecificaciones2
+        );
+
+        addElementToContainer(
+            crearElementoTexto("p", "1.5 kg"),
+            celdaEspecificaciones2
+        );
+
+        addElementToContainer(
+            crearElementoTexto(
+                "p",
+                "Duración de la batería"
+            ),
+            celdaEspecificaciones2
+        );
+
+        addElementToContainer(
+            crearElementoTexto("p", "10 horas"),
+            celdaEspecificaciones2
+        );
+
+        addElementToContainer(
+            celdaEspecificaciones2,
+            fila2
+        );
+
+        addElementToContainer(fila2, tabla);
+
+
+        var fila3 = crearElemento("tr");
+
+        var celdaNombre3 = crearElementoTexto(
+            "td",
+            "Tablet Z"
+        );
+
+        addElementToContainer(celdaNombre3, fila3);
+
+        var celdaImagen3 = crearElemento("td");
+
+        var imagen3 = crearElementoImagen(
+            "../recursos/imagenes/tablet.jfif",
+            "Tablet Z"
+        );
+
+        imagen3.setAttribute("width", "100");
+        imagen3.setAttribute("height", "100");
+
+        addElementToContainer(imagen3, celdaImagen3);
+
+        addElementToContainer(celdaImagen3, fila3);
+
+        var celdaDescripcion3 = crearElemento("td");
+
+        var parrafo3 = crearElementoTexto(
+            "p",
+            "La Tablet Z es ideal para entretenimiento y productividad en movimiento."
+        );
+
+        addElementToContainer(parrafo3, celdaDescripcion3);
+
+        var lista3 = crearElemento("ul");
+
+        addElementToContainer(
+            crearElementoTexto("li", "Pantalla de 10 pulgadas"),
+            lista3
+        );
+
+        addElementToContainer(
+            crearElementoTexto("li", "4 GB de RAM"),
+            lista3
+        );
+
+        addElementToContainer(
+            crearElementoTexto(
+                "li",
+                "Almacenamiento de 64 GB"
+            ),
+            lista3
+        );
+
+        addElementToContainer(lista3, celdaDescripcion3);
+
+        addElementToContainer(celdaDescripcion3, fila3);
+
+        var celdaCaracteristicas3 = crearElemento("td");
+
+        var listaOrdenada3 = crearElemento("ol");
+
+        addElementToContainer(
+            crearElementoTexto("li", "Compatible con stylus"),
+            listaOrdenada3
+        );
+
+        addElementToContainer(
+            crearElementoTexto("li", "Batería de 12 horas"),
+            listaOrdenada3
+        );
+
+        addElementToContainer(
+            crearElementoTexto("li", "Conectividad LTE"),
+            listaOrdenada3
+        );
+
+        addElementToContainer(
+            listaOrdenada3,
+            celdaCaracteristicas3
+        );
+
+        addElementToContainer(
+            celdaCaracteristicas3,
+            fila3
+        );
+
+        var celdaEspecificaciones3 = crearElemento("td");
+
+        addElementToContainer(
+            crearElementoTexto("p", "RAM"),
+            celdaEspecificaciones3
+        );
+
+        addElementToContainer(
+            crearElementoTexto("p", "4 GB"),
+            celdaEspecificaciones3
+        );
+
+        addElementToContainer(
+            crearElementoTexto("p", "Peso"),
+            celdaEspecificaciones3
+        );
+
+        addElementToContainer(
+            crearElementoTexto("p", "500 g"),
+            celdaEspecificaciones3
+        );
+
+        addElementToContainer(
+            crearElementoTexto("p", "Conectividad"),
+            celdaEspecificaciones3
+        );
+
+        addElementToContainer(
+            crearElementoTexto("p", "LTE, Wi-Fi"),
+            celdaEspecificaciones3
+        );
+
+        addElementToContainer(
+            celdaEspecificaciones3,
+            fila3
+        );
+
+        addElementToContainer(fila3, tabla);
+
+
+        addElement(tabla);
+
+    </script>
+
+    <a href="../index.html">Volver A Inicio</a>
+
+</body>
+</html>

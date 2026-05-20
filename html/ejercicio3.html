@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Juan Pablo Hernandez Araque">
+    <title>Ejemplo tablas # 3</title>
+    <script src="js/utilidades.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            font-size: 13px;
+            background-color: #fff;
+            color: #000;
+        }
+
+
+        .menuNavegacion {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            border-bottom: 1px solid #ccc;
+            gap: 4px;
+        }
+
+        .menuNavegacion a {
+            color: blue;
+            text-decoration: none;
+            padding: 0 10px;
+            font-size: 14px;
+        }
+
+        .menuNavegacion a:hover {
+            text-decoration: underline;
+        }
+
+        .separador {
+            color: #999;
+            font-size: 14px;
+        }
+
+
+        .contenedorPrincipal {
+            display: flex;
+            padding: 16px;
+            gap: 16px;
+        }
+
+
+        .columnaIzquierda {
+            width: 300px;
+            flex-shrink: 0;
+            border: 1px solid #aaa;
+            padding: 10px;
+        }
+
+        .tituloGrupo {
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .imagenGrande {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .textoParrafo {
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+
+        .columnaCentral {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .imagenMedianaCentro {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .textoCentro {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #222;
+        }
+
+
+        .columnaDerechaPrincipal {
+            width: 130px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .imagenDerecha {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            display: block;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <script>
+
+
+        function crearElemento(tipo) {
+            var nodo = document.createElement(tipo);
+            return nodo;
+        }
+
+        function crearElementoTexto(tipo, texto) {
+            var nodo = document.createElement(tipo);
+            var textoNodo = document.createTextNode(texto);
+            nodo.appendChild(textoNodo);
+            return nodo;
+        }
+
+        function crearElementoImagen(url, alt) {
+            var nodo = crearElemento("img");
+            nodo.src = url;
+            nodo.alt = alt;
+            return nodo;
+        }
+
+        function addElement(nodo) {
+            document.body.appendChild(nodo);
+        }
+
+        function createElementLink(href, texto) {
+            var enlace = crearElementoTexto("a", texto);
+            enlace.href = href;
+            return enlace;
+        }
+
+        function addElementToContainer(elemento, contenedor) {
+            contenedor.appendChild(elemento);
+        }
+
+        var lorem1 = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
+
+        var lorem2 = "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
+
+        var lorem3 = "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.";
+
+
+        var menuNavegacion = crearElemento("nav");
+        menuNavegacion.classList.add("menuNavegacion");
+
+        var opciones = [
+            "Opción 1",
+            "Opción 2",
+            "Opción 3",
+            "Opción 4",
+            "Opción 5",
+            "Opción 6"
+        ];
+
+        for (var i = 0; i < opciones.length; i++) {
+
+            var enlace = createElementLink("#", opciones[i]);
+
+            addElementToContainer(enlace, menuNavegacion);
+
+            if (i < opciones.length - 1) {
+
+                var separador = crearElementoTexto("span", "|");
+
+                separador.classList.add("separador");
+
+                addElementToContainer(separador, menuNavegacion);
+            }
+        }
+
+        addElement(menuNavegacion);
+
+
+        var contenedorPrincipal = crearElemento("div");
+
+        contenedorPrincipal.classList.add("contenedorPrincipal");
+
+        var columnaIzquierda = crearElemento("div");
+
+        columnaIzquierda.classList.add("columnaIzquierda");
+
+        var tituloGrupo = crearElementoTexto("p", "Group Name");
+
+        tituloGrupo.classList.add("tituloGrupo");
+
+        addElementToContainer(tituloGrupo, columnaIzquierda);
+
+        var imagenGrande = crearElementoImagen(
+            "../recursos/imagenes/imagen1.jfif",
+            "imagen principal"
+        );
+
+        imagenGrande.classList.add("imagenGrande");
+
+        addElementToContainer(imagenGrande, columnaIzquierda);
+
+        var parrafo1 = crearElementoTexto("p", lorem1);
+
+        parrafo1.classList.add("textoParrafo");
+
+        addElementToContainer(parrafo1, columnaIzquierda);
+
+        var parrafo2 = crearElementoTexto("p", lorem2);
+
+        parrafo2.classList.add("textoParrafo");
+
+        addElementToContainer(parrafo2, columnaIzquierda);
+
+        var parrafo3 = crearElementoTexto("p", lorem3);
+
+        parrafo3.classList.add("textoParrafo");
+
+        addElementToContainer(parrafo3, columnaIzquierda);
+
+        addElementToContainer(columnaIzquierda, contenedorPrincipal);
+
+    
+
+        var columnaCentral = crearElemento("div");
+
+        columnaCentral.classList.add("columnaCentral");
+
+
+        var imagenMediana = crearElementoImagen(
+            "../recursos/imagenes/imagen2.jfif",
+            "imagen 2"
+        );
+
+        imagenMediana.classList.add("imagenMedianaCentro");
+
+        addElementToContainer(imagenMediana, columnaCentral);
+
+
+        var textoCentro = crearElementoTexto("p", lorem2);
+
+        textoCentro.classList.add("textoCentro");
+
+        addElementToContainer(textoCentro, columnaCentral);
+
+        addElementToContainer(columnaCentral, contenedorPrincipal);
+
+
+        var columnaDerechaPrincipal = crearElemento("div");
+
+        columnaDerechaPrincipal.classList.add("columnaDerechaPrincipal");
+
+        var imagenDerecha1 = crearElementoImagen(
+            "../recursos/imagenes/imagen3.jfif",
+            "imagen 3"
+        );
+
+        imagenDerecha1.classList.add("imagenDerecha");
+
+        addElementToContainer(imagenDerecha1, columnaDerechaPrincipal);
+
+        var imagenDerecha2 = crearElementoImagen(
+            "../recursos/imagenes/imagen4.jfif",
+            "imagen 4"
+        );
+
+        imagenDerecha2.classList.add("imagenDerecha");
+
+        addElementToContainer(imagenDerecha2, columnaDerechaPrincipal);
+
+        var imagenDerecha3 = crearElementoImagen(
+            "../recursos/imagenes/imagen5.jfif",
+            "imagen 5"
+        );
+
+        imagenDerecha3.classList.add("imagenDerecha");
+
+        addElementToContainer(imagenDerecha3, columnaDerechaPrincipal);
+
+        var imagenDerecha4 = crearElementoImagen(
+            "../recursos/imagenes/imagen6.jfif",
+            "imagen 6"
+        );
+
+        imagenDerecha4.classList.add("imagenDerecha");
+
+        addElementToContainer(imagenDerecha4, columnaDerechaPrincipal);
+
+        var imagenDerecha5 = crearElementoImagen(
+            "../recursos/imagenes/imagen7.jfif",
+            "imagen 7"
+        );
+
+        imagenDerecha5.classList.add("imagenDerecha");
+
+        addElementToContainer(imagenDerecha5, columnaDerechaPrincipal);
+
+        addElementToContainer(
+            columnaDerechaPrincipal,
+            contenedorPrincipal
+        );
+
+
+        addElement(contenedorPrincipal);
+
+    </script>
+
+    <a href="../index.html">Volver A Inicio</a>
+
+</body>
+
+</html>
